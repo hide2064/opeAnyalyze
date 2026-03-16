@@ -11,14 +11,17 @@ RF wireless test data analysis web application.
 
 ## Commands
 
-### Backend
+### 起動（bat）
+
+```bat
+start.bat             # バックエンド + フロントエンドを別ウィンドウで起動
+start.bat backend     # バックエンドのみ
+start.bat frontend    # フロントエンドのみ
+```
+
+### Backend（手動）
 
 ```bash
-cd backend
-
-# Start (from project root via bat)
-start_backend.bat
-
 # Start manually
 backend\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --reload-dir backend --app-dir backend --port 8000
 
@@ -30,18 +33,12 @@ cd backend && .venv\Scripts\activate && pip install -r requirements.txt
 # Add --truncate to replace existing data
 ```
 
-### Frontend
+### Frontend（手動）
 
 ```bash
 cd frontend
 npm run dev      # Dev server at http://localhost:5173
 npm run build    # Type-check + production build
-```
-
-### Both at once
-
-```
-start_all.bat    # Opens backend and frontend in separate windows
 ```
 
 ## Architecture
@@ -88,4 +85,4 @@ Key columns: `Test_ID`, `Timestamp`, `DUT_Model`, `DUT_Serial`, `Operator_ID`, `
 - Service name: `MySQL84`, data directory: `C:\MySQLData`
 - Authentication: `caching_sha2_password` (default for MySQL 8.4 — `mysql_native_password` was removed)
 - Start service: `net start MySQL84` (requires admin if not set to auto-start)
-- Helper scripts: `fix_mysql_permissions.bat` / `.ps1` for permission/password recovery
+- 管理ツール: `mysql_admin.bat` (メニュー表示) / `mysql_admin.bat fix|reset|initfile|setup`
